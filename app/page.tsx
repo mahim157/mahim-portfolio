@@ -1,37 +1,42 @@
 import Link from "next/link";
 import Image from "next/image";
-
 import {
   ArrowDown,
-  ArrowDownToLine,
   ArrowRight,
   ArrowUpRight,
-  Braces,
-  Code2,
   Github,
   Linkedin,
   Mail,
-  MonitorSmartphone,
-  Sparkles,
-  CheckCircle2,
+  Phone,
+  Facebook,
+  Code2,
   Database,
   Globe,
   Layers,
   Terminal,
   Workflow,
-  Zap,
-  Phone,
-  Facebook,
-  Palette,
-  BookOpen,
+  MonitorSmartphone,
+  CheckCircle2,
+  MapPin,
+  BrainCircuit,
+  Target,
+  AlertCircle,
+  Sparkles,
+  Wrench,
+  Award,
+  UtensilsCrossed,
+  HeartHandshake,
 } from "lucide-react";
 
-import Navbar from "@/components/navbar";
 import { projects } from "@/lib/projects";
 
 const skills = [
   {
-    title: "Frontend",
+    number: "01",
+    title: "Frontend Development",
+    description:
+      "Building responsive interfaces and interactive web applications using modern frontend technologies.",
+    icon: MonitorSmartphone,
     items: [
       "HTML5",
       "CSS3",
@@ -41,673 +46,1229 @@ const skills = [
       "Next.js",
       "Tailwind CSS",
       "Responsive Design",
+      "shadcn/ui",
     ],
   },
   {
-    title: "Backend & data",
-    items: ["Node.js", "REST APIs", "MongoDB", "Better Auth"],
+    number: "02",
+    title: "Backend Development",
+    description:
+      "Developing server-side functionality, REST APIs, authentication, and database operations.",
+    icon: Terminal,
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "API Integration",
+      "MongoDB",
+      "Better Auth",
+      "JWT Authentication",
+      "Middleware",
+    ],
   },
   {
-    title: "Tools & foundations",
+    number: "03",
+    title: "Tools & Platforms",
+    description:
+      "Using development tools for version control, testing, deployment, and application management.",
+    icon: Workflow,
     items: [
       "Git",
       "GitHub",
+      "VS Code",
       "Vercel",
+      "Render",
+      "Postman",
+      "npm",
+      "ImgBB",
+    ],
+  },
+  {
+    number: "04",
+    title: "Programming Fundamentals",
+    description:
+      "Academic knowledge and practical learning in programming and computer science fundamentals.",
+    icon: Code2,
+    items: [
       "Python",
+      "C++",
       "OOP",
       "Data Structures & Algorithms",
       "Problem Solving",
     ],
   },
+  {
+    number: "05",
+    title: "Integrations",
+    description:
+      "Connecting external services with web applications to extend application functionality.",
+    icon: Layers,
+    items: [
+      "Stripe",
+      "Google Sign-In",
+      "Authentication",
+      "Image Upload",
+    ],
+  },
+  {
+    number: "06",
+    title: "AI & Data Analysis",
+    description:
+      "Exploring data analysis and machine learning through academic work and ongoing learning.",
+    icon: Database,
+    items: [
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "XGBoost",
+      "Machine Learning",
+      "Data Analysis",
+    ],
+  },
 ];
 
-const techIcons: Record<string, React.ElementType> = {
-  HTML5: Globe,
-  CSS3: Layers,
-  "JavaScript (ES6+)": Zap,
-  TypeScript: Code2,
-  React: Code2,
-  "Next.js": Braces,
-  "Tailwind CSS": Layers,
-  "Responsive Design": MonitorSmartphone,
-  "Node.js": Terminal,
-  "REST APIs": Workflow,
-  MongoDB: Database,
-  "Better Auth": CheckCircle2,
-  Git: Workflow,
-  GitHub: Github,
-  Vercel: Globe,
-  Python: Terminal,
-  OOP: Braces,
-  "Data Structures & Algorithms": Workflow,
-  "Problem Solving": Zap,
+const accentStyles: Record<string, string> = {
+  orange:
+    "bg-gradient-to-br from-[#e36c43]/45 via-[#38231c] to-[#1e1a18] border-b border-[#e36c43]/30",
+  emerald:
+    "bg-gradient-to-br from-emerald-500/40 via-[#18332b] to-[#151e1b] border-b border-emerald-400/30",
+  blue: "bg-gradient-to-br from-sky-500/35 via-[#182838] to-[#151b22] border-b border-sky-400/30",
+  green:
+    "bg-gradient-to-br from-teal-500/35 via-[#172e2a] to-[#141d1c] border-b border-teal-400/30",
+  purple:
+    "bg-gradient-to-br from-violet-500/35 via-[#281d38] to-[#191621] border-b border-violet-400/30",
 };
 
-function ProjectArtwork({
-  image,
-  accent,
-  number,
+const accentIconColor: Record<string, string> = {
+  orange: "text-[#ff8f66] border-[#e36c43]/40 bg-[#e36c43]/15",
+  emerald: "text-emerald-300 border-emerald-400/40 bg-emerald-500/15",
+  blue: "text-sky-300 border-sky-400/40 bg-sky-500/15",
+  green: "text-teal-300 border-teal-400/40 bg-teal-500/15",
+  purple: "text-violet-300 border-violet-400/40 bg-violet-500/15",
+};
+
+const researchData = {
+  title: "SmartStock AI",
+  badge: "Final Year Project",
+  subtitle:
+    "A Cost-Effective Machine Learning Approach to Demand Forecasting and Inventory Decision Support for SMEs with Limited Sales History.",
+  overview:
+    "I am working on a machine learning-based demand forecasting approach to help small and medium-sized businesses make better inventory decisions, even when they have limited historical sales data.",
+  problem:
+    "Many small businesses do not have enough historical sales records to generate reliable demand forecasts. This makes inventory planning difficult and can lead to overstocking or stock shortages.",
+  objectives: [
+    "Explore demand forecasting with limited sales history.",
+    "Evaluate how forecasting reliability changes with different amounts of historical data.",
+    "Support better inventory planning for SMEs.",
+  ],
+  focusAreas: [
+    "Demand Forecasting",
+    "Limited Historical Sales Data",
+    "Forecast Reliability",
+    "Inventory Decision Support",
+    "Machine Learning",
+  ],
+  tools: [
+    "Python",
+    "Pandas",
+    "NumPy",
+    "Scikit-learn",
+    "XGBoost",
+    "Matplotlib",
+    "Google Colab",
+  ],
+  contributions: [
+    "Research problem identification and literature review.",
+    "Dataset exploration and preprocessing.",
+    "Feature engineering and model development.",
+    "Model evaluation using RMSE.",
+    "Analysis of forecasting performance across different historical data periods.",
+  ],
+};
+
+const socialLinks = [
+  {
+    name: "GitHub",
+    href: "https://github.com/mahim157",
+    icon: Github,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/md-moynol-islam-mahim",
+    icon: Linkedin,
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/ma.him.3040",
+    icon: Facebook,
+  },
+];
+
+function AnimatedLetters({
+  text,
+  className = "",
 }: {
-  image?: string;
-  accent: string;
-  number: string;
+  text: string;
+  className?: string;
 }) {
-  if (image) {
-    return (
-      <div className="relative h-52 w-full overflow-hidden border-b border-white/10 bg-[#0c111d]">
-        <Image
-          src={image}
-          alt="Project preview"
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c111d] via-transparent to-transparent opacity-80" />
-        <span className="absolute bottom-3 left-4 rounded-md bg-black/60 px-2.5 py-1 text-[10px] font-semibold tracking-[0.2em] text-sky-300 backdrop-blur-md">
-          PROJECT / {number}
-        </span>
-      </div>
-    );
-  }
+  let charIndex = 0;
 
   return (
-    <div className={`project-art ${accent}`} aria-hidden="true">
-      <div className="art-window">
-        <div className="art-top">
-          <span className="art-dot" />
-          <span className="art-dot" />
-          <span className="art-dot" />
-        </div>
+    <span className={`inline ${className}`} aria-label={text}>
+      {text.split(" ").map((word, wordIdx, arr) => (
+        <span key={wordIdx} className="inline-block whitespace-nowrap">
+          {word.split("").map((char) => {
+            const currentIdx = charIndex++;
+            return (
+              <span
+                key={currentIdx}
+                className="animated-letter"
+                style={{
+                  animationDelay: `${currentIdx * 0.03}s, ${currentIdx * 0.07}s`,
+                }}
+              >
+                {char}
+              </span>
+            );
+          })}
+          {wordIdx < arr.length - 1 && (
+            <span className="inline-block">&nbsp;</span>
+          )}
+        </span>
+      ))}
+    </span>
+  );
+}
 
-        <div className="art-lines">
-          <div className="art-line" />
-          <div className="art-line" />
-          <div className="art-line" />
-          <div className="art-line" />
-          <div className="art-line" />
-          <div className="art-line" />
-        </div>
+function SectionHeading({
+  number,
+  label,
+  title,
+  description,
+  dark = false,
+}: {
+  number: string;
+  label: string;
+  title: string;
+  description?: string;
+  dark?: boolean;
+}) {
+  return (
+    <div className="mb-12 grid gap-5 md:grid-cols-[160px_1fr] md:gap-10">
+      <div className="group flex items-start gap-3 pt-2">
+        <span
+          className={`inline-block text-xs font-bold tracking-widest transition-transform duration-300 group-hover:-translate-y-1 ${
+            dark ? "text-[#e88a66]" : "text-[#e36c43]"
+          }`}
+        >
+          {number}
+        </span>
+        <span
+          className={`text-xs font-semibold uppercase tracking-[0.2em] ${
+            dark ? "text-white/65" : "kicker-shimmer"
+          }`}
+        >
+          {label}
+        </span>
       </div>
 
-      <span className="absolute bottom-4 left-5 text-xs tracking-[.2em] text-white/45">
-        PROJECT / {number}
-      </span>
+      <div>
+        <h2
+          className={`max-w-4xl cursor-default text-3xl font-bold leading-[1.15] tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem] ${
+            dark ? "text-[#f5f4ef]" : "text-[#20201e]"
+          }`}
+        >
+          <AnimatedLetters text={title} />
+        </h2>
+
+        {description && (
+          <p
+            className={`mt-4 max-w-2xl text-sm leading-7 sm:text-base ${
+              dark ? "text-white/65" : "text-[#696761]"
+            }`}
+          >
+            {description}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
 
 export default function HomePage() {
   return (
-    <main>
-      <Navbar />
+    <main className="min-h-screen overflow-hidden bg-[#f5f4ef] text-[#20201e] selection:bg-[#e36c43] selection:text-white">
+      {/* NAVIGATION */}
+      <header className="sticky top-0 z-50 border-b border-[#20201e]/10 bg-[#f5f4ef]/90 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
+          <Link
+            href="#home"
+            className="group inline-flex items-center text-base font-bold tracking-tight transition-transform duration-300 hover:-translate-y-0.5 hover:text-[#e36c43]"
+          >
+            Moynol Islam Mahim
+            <span className="ml-1 inline-block text-[#e36c43] transition-transform duration-300 group-hover:scale-150">
+              .
+            </span>
+          </Link>
 
-      {/* ================= HERO ================= */}
+          <div className="hidden items-center gap-6 text-xs font-semibold text-[#66645f] lg:flex">
+            {[
+              { label: "About", href: "#about" },
+              { label: "Skills", href: "#skills" },
+              { label: "Education", href: "#education" },
+              { label: "Projects", href: "#projects" },
+              { label: "Research", href: "#research" },
+              { label: "Experience", href: "#experience" },
+              { label: "Contact", href: "#contact" },
+            ].map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="relative py-1 transition-all duration-300 hover:-translate-y-0.5 hover:text-[#e36c43]"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
 
-      <section
-        id="home"
-        className="relative flex min-h-[760px] items-center overflow-hidden pb-16 pt-28 sm:min-h-[800px] sm:pt-32"
-      >
-        <div className="hero-grid absolute inset-0" />
+          <a
+            href="mailto:moynolmahim58@gmail.com"
+            className="inline-flex items-center gap-2 rounded-full border border-[#20201e]/20 bg-white/60 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e36c43] hover:bg-[#e36c43] hover:text-white hover:shadow-md"
+          >
+            Let&apos;s Talk
+            <ArrowUpRight size={14} />
+          </a>
+        </nav>
+      </header>
 
-        <div className="pointer-events-none absolute -right-32 top-24 h-96 w-96 rounded-full bg-sky-300/[.10] blur-[110px]" />
-
-        <div className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-pink-300/[.08] blur-[100px]" />
-
-        <div className="container relative grid items-center gap-10 lg:grid-cols-[1.2fr_.8fr] lg:gap-14">
-          <div className="w-full overflow-hidden">
-            {/* Status Badge with Radar Pulse Effect */}
-            <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 backdrop-blur-md transition-all hover:border-emerald-500/50 sm:text-sm">
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              </span>
-              <span className="truncate">Open to Collaboration & New Opportunities</span>
+      {/* HERO */}
+      <section id="home" className="relative border-b border-[#20201e]/10">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.15fr_.85fr] lg:gap-16 lg:px-12 lg:py-28">
+          <div className="order-2 lg:order-1">
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#e36c43]/25 bg-[#e36c43]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#e36c43] transition-transform duration-300 hover:-translate-y-0.5">
+              <span className="status-dot-pulse h-2 w-2 rounded-full bg-[#e36c43]" />
+              Full-Stack Web Developer & ML Researcher
             </div>
 
-            {/* Kicker Text with Animated Letters */}
-            <p className="kicker mb-4 flex flex-wrap text-xs font-semibold tracking-widest text-sky-400 sm:text-sm">
-              {"HELLO, I’M MOYNOL ISLAM MAHIM".split("").map((char, index) => (
-                <span
-                  key={index}
-                  className="animated-letter"
-                  style={{
-                    animationDelay: `${index * 0.04}s, ${1 + index * 0.05}s`,
-                  }}
-                >
-                  {char === " " ? "\u00A0" : char}
-                </span>
-              ))}
-            </p>
-
-            {/* Responsive Heading */}
-            <h1 className="max-w-3xl break-words text-3xl font-semibold leading-[1.15] tracking-[-.04em] sm:text-5xl lg:text-[4.5rem]">
-              Building modern{" "}
-              <br className="hidden sm:block" />
-              web applications{" "}
-              <span className="bg-gradient-to-r from-[#b9e9fa] via-[#cdbdff] to-[#f0b8df] bg-clip-text text-transparent">
-                with purpose.
+            <h1 className="max-w-3xl text-5xl font-bold leading-[1.06] tracking-[-0.055em] sm:text-6xl lg:text-[5.25rem]">
+              <AnimatedLetters text="Moynol Islam" />
+              <span className="mt-1 block text-[#e36c43]">
+                <AnimatedLetters text="Mahim." />
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
-              Full-Stack Web Developer and CSE student passionate about building
-              responsive, user-friendly web applications and practical software
-              solutions. Interested in AI-driven applications and data-informed
-              market forecasting.
+            <p className="mt-7 max-w-xl text-base leading-8 text-[#575550] sm:text-lg">
+              I am a Computer Science and Engineering student at{" "}
+              <span className="font-semibold text-[#20201e]">
+                Daffodil International University
+              </span>
+              . I build scalable full-stack web applications using{" "}
+              <span className="font-semibold text-[#e36c43]">
+                React, Next.js, TypeScript, Node.js, Express.js, and MongoDB
+              </span>
+              .
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#projects" className="btn btn-primary text-xs sm:text-sm">
-                Explore My Work <ArrowDown size={16} />
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#77746e]">
+              My experience spans responsive UI engineering, REST APIs,
+              authentication, database architecture, and machine learning-based
+              demand forecasting research.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-3.5">
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#20201e] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#e36c43] hover:shadow-lg"
+              >
+                Explore Projects
+                <ArrowDown
+                  size={16}
+                  className="transition-transform duration-300 group-hover:translate-y-1"
+                />
               </a>
 
-              <a href="/resume.pdf" download className="btn btn-secondary text-xs sm:text-sm">
-                <ArrowDownToLine size={16} />
-                Download Resume
+              <a
+                href="#research"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#e36c43]/40 bg-[#e36c43]/10 px-6 py-3.5 text-sm font-semibold text-[#e36c43] transition-all duration-300 hover:-translate-y-1 hover:bg-[#e36c43] hover:text-white hover:shadow-md"
+              >
+                <BrainCircuit size={16} />
+                Research Work
+              </a>
+
+              <a
+                href="/resume.pdf"
+                download="Moynol_Islam_Mahim_CV.pdf"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#20201e]/20 bg-white/60 px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-[#20201e] hover:bg-[#20201e] hover:text-white hover:shadow-md"
+              >
+                Download CV
+                <ArrowUpRight size={16} />
               </a>
             </div>
 
-            {/* Social Links */}
-            <div className="mt-7 flex flex-wrap items-center gap-4 text-xs sm:text-sm">
-              <a
-                className="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-sky-300"
-                href="https://github.com/mahim157"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Github size={16} />
-                GitHub
-                <ArrowUpRight size={13} />
-              </a>
+            <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-[#20201e]/10 pt-6">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
 
-              <a
-                className="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-sky-300"
-                href="https://www.linkedin.com/in/md-moynol-islam-mahim"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Linkedin size={16} />
-                LinkedIn
-                <ArrowUpRight size={13} />
-              </a>
-
-              <a
-                className="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-sky-300"
-                href="https://www.facebook.com/ma.him.3040"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Facebook size={16} />
-                Facebook
-                <ArrowUpRight size={13} />
-              </a>
-
-              <a
-                className="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-pink-300"
-                href="mailto:moynolmahim58@gmail.com"
-              >
-                <Mail size={16} />
-                Email
-              </a>
+                return (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.name}
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#696761] transition-all duration-300 hover:-translate-y-0.5 hover:text-[#e36c43]"
+                  >
+                    <Icon size={16} />
+                    {social.name}
+                    <ArrowUpRight size={12} />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
-          {/* Profile card */}
+          {/* PROFILE IMAGE */}
+          <div className="order-1 mx-auto w-full max-w-[440px] lg:order-2 lg:ml-auto">
+            <div className="group rounded-2xl border-2 border-[#e36c43]/50 bg-white/40 p-3 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-[#e36c43] hover:shadow-xl sm:p-4">
+              <div className="relative aspect-[4/4.3] overflow-hidden rounded-xl bg-[#2b343b]">
+                <Image
+                  src="/images/profile-mahim.jpeg"
+                  alt="Moynol Islam Mahim"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 90vw, 440px"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                />
 
-          <div className="mx-auto w-full max-w-[340px] sm:max-w-[370px] lg:ml-auto">
-            <div className="profile-ring rounded-[34px]">
-              <div className="relative flex aspect-[4/4.6] flex-col items-center justify-center overflow-hidden rounded-[33px] bg-[#0c111d] p-6 text-center sm:p-8">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(135,206,235,.16),transparent_48%)]" />
-
-                <div className="absolute bottom-0 left-0 h-40 w-40 rounded-full bg-pink-400/[.07] blur-[70px]" />
-
-                {/* Profile photo */}
-                <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full border border-sky-200/30 bg-[#111B2E] shadow-[0_0_40px_rgba(130,169,232,0.16)] ring-4 ring-white/[.04] sm:h-36 sm:w-36">
-                  <Image
-                    src="/images/profile1.png"
-                    alt="Moynol Islam Mahim"
-                    fill
-                    priority
-                    sizes="144px"
-                    className="object-cover object-center"
-                  />
-                </div>
-
-                <p className="relative mt-5 text-lg font-semibold sm:text-xl">
-                  Moynol Islam Mahim
-                </p>
-
-                <p className="relative mt-1 text-xs text-slate-400 sm:text-sm">
-                  Full-Stack Web Developer
-                </p>
-
-                <div className="relative mt-6 flex items-center gap-2 rounded-full border border-white/10 bg-white/[.025] px-3.5 py-1.5 text-xs text-slate-300">
-                  <Sparkles size={14} className="text-[#cdbdff]" />
-                  Turning ideas into digital solutions
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 pt-24">
+                  <p className="text-base font-bold tracking-tight text-white">
+                    Moynol Islam Mahim
+                  </p>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-white/80">
+                    <MapPin size={12} className="text-[#e36c43]" />
+                    Savar, Dhaka, Bangladesh
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-500">
-              <MonitorSmartphone size={14} />
-              Responsive by design
+            <div className="mt-4 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] text-[#88857e]">
+              <span className="text-[#e36c43]">Available for Opportunities</span>
+              <span>Bangladesh · 2026</span>
             </div>
           </div>
         </div>
       </section>
-      {/* ================= ABOUT ================= */}
 
-      <section id="about" className="section border-t border-white/[.05]">
-        <div className="container grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
-          <div>
-            <p className="kicker">A little about me</p>
+      {/* ABOUT */}
+      <section id="about" className="scroll-mt-24 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <SectionHeading
+            number="01"
+            label="Introduction"
+            title="About Me"
+            description="A little about my background, development interests, and the work I do."
+          />
 
-            <h2 className="section-title">
-              Curious mind.
-              <br />
-              Practical builder.
-            </h2>
-
-            <div className="mt-7 flex items-center gap-3 text-sm text-slate-400">
-              <span className="h-px w-10 bg-[#b9e9fa]" />
-              Based in Bangladesh
+          <div className="grid gap-12 md:grid-cols-[160px_1fr] md:gap-10">
+            <div className="hidden md:block">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#aaa69c]">
+                MY BACKGROUND
+              </span>
             </div>
-          </div>
 
-          <div className="space-y-5 text-[1.02rem] leading-8 text-slate-400">
-            <p>
-              I’m a Full-Stack Developer and Computer Science and Engineering
-              student at Daffodil International University. My programming journey
-              started out of pure curiosity for how websites work, which quickly
-              turned into a deep passion for software development and building
-              interactive digital experiences.
-            </p>
+            <div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr]">
+              <div className="space-y-5 text-[15px] leading-8 text-[#5c5a54]">
+                <p>
+                  I am{" "}
+                  <strong className="font-semibold text-[#20201e]">
+                    Moynol Islam Mahim
+                  </strong>
+                  , a Computer Science and Engineering student at Daffodil
+                  International University. My primary focus is building
+                  reliable, user-centric{" "}
+                  <span className="font-medium text-[#e36c43]">
+                    full-stack web applications
+                  </span>
+                  .
+                </p>
 
-            <p>
-              My development work spans frontend interfaces, APIs, authentication,
-              and data-driven features. I value readable code, thoughtful user
-              experiences, responsive layouts, and maintainable software architecture.
-            </p>
+                <p>
+                  I work with modern frontend technologies such as React,
+                  Next.js, TypeScript, and Tailwind CSS. On the backend, I use
+                  Node.js, Express.js, and MongoDB to architect secure APIs and
+                  manage application data.
+                </p>
 
-            
-        <p>
-                  Beyond technology, I love expressing my creativity through drawing and
-                    painting  as well as experimenting with cooking .
-                I also have a passion for planting trees and gardening ,
-                 along with being an avid reader of technology and literature.
-                   These diverse interests keep my mind balanced, fresh, and sharp for
-                            problem-solving in code.
-</p>
-            
-          </div>
-        </div>
-      </section>
+                <p>
+                  Through my development projects, I have gained practical
+                  experience with authentication, database operations,
+                  responsive interfaces, API integration, and cloud deployment.
+                </p>
 
-      {/* ================= SKILLS ================= */}
+                <p>
+                  Alongside web engineering, I am actively conducting research
+                  in{" "}
+                  <span className="font-medium text-[#20201e]">
+                    machine learning and demand forecasting
+                  </span>{" "}
+                  to solve real-world inventory challenges for small and
+                  medium-sized enterprises.
+                </p>
+              </div>
 
-      <section id="skills" className="section bg-white/[.018]">
-        <div className="container">
-          <p className="kicker">What I work with</p>
+              <div className="rounded-2xl border border-[#20201e]/10 bg-white/70 p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43]/40 hover:shadow-md">
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#e36c43]">
+                  <Sparkles size={14} />
+                  At a Glance
+                </p>
 
-          <h2 className="section-title">Skills & technologies</h2>
+                <div className="mt-6 space-y-6">
+                  <div className="border-b border-[#20201e]/10 pb-4">
+                    <p className="text-xs text-[#8e8a82]">Current Education</p>
+                    <p className="mt-1.5 text-sm font-bold text-[#20201e]">
+                      B.Sc. in Computer Science & Engineering
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#77746e]">
+                      Daffodil International University
+                    </p>
+                  </div>
 
-          <p className="section-copy">
-            A growing toolkit for designing, building, and shipping modern web
-            applications.
-          </p>
+                  <div className="border-b border-[#20201e]/10 pb-4">
+                    <p className="text-xs text-[#8e8a82]">Primary Focus</p>
+                    <p className="mt-1.5 text-sm font-bold text-[#20201e]">
+                      Full-Stack Web Development & Applied ML
+                    </p>
+                  </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {skills.map((group, i) => (
-              <div key={group.title} className="glass rounded-2xl p-6">
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#b9e9fa]/10 text-[#b9e9fa]">
-                  {i === 0 ? (
-                    <Code2 size={21} />
-                  ) : i === 1 ? (
-                    <Braces size={21} />
-                  ) : (
-                    <MonitorSmartphone size={21} />
-                  )}
+                  <div className="border-b border-[#20201e]/10 pb-4">
+                    <p className="text-xs text-[#8e8a82]">Location</p>
+                    <p className="mt-1.5 text-sm font-bold text-[#20201e]">
+                      Savar, Dhaka, Bangladesh
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs text-[#8e8a82]">Career Interest</p>
+                    <p className="mt-1.5 text-sm font-bold text-[#e36c43]">
+                      Junior Developer & Internship Roles
+                    </p>
+                  </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <h3 className="mb-4 text-lg font-semibold">{group.title}</h3>
+      {/* SKILLS */}
+      <section
+        id="skills"
+        className="scroll-mt-24 border-y border-[#20201e]/10 bg-[#ebe9e1] py-24 sm:py-32"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <SectionHeading
+            number="02"
+            label="Technical Expertise"
+            title="Skills & Technologies"
+            description="Technologies and tools I have used in my projects, academic work, and ongoing research."
+          />
 
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => {
-                    const TechIcon = techIcons[item] ?? Code2;
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((skill) => {
+              const Icon = skill.icon;
 
-                    return (
+              return (
+                <article
+                  key={skill.number}
+                  className="group rounded-2xl border border-[#20201e]/10 bg-[#f5f4ef] p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#e36c43]/50 hover:bg-white hover:shadow-xl sm:p-8"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-md bg-[#e36c43]/10 px-2.5 py-1 text-xs font-bold tracking-widest text-[#e36c43]">
+                      {skill.number}
+                    </span>
+
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#20201e]/5 text-[#696761] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#e36c43] group-hover:text-white">
+                      <Icon size={20} strokeWidth={1.75} />
+                    </div>
+                  </div>
+
+                  <h3 className="mt-6 text-xl font-bold tracking-tight transition-colors duration-300 group-hover:text-[#e36c43]">
+                    {skill.title}
+                  </h3>
+
+                  <p className="mt-3 min-h-[68px] text-sm leading-6 text-[#696761]">
+                    {skill.description}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {skill.items.map((item) => (
                       <span
                         key={item}
-                        className="skill-pill inline-flex items-center gap-2"
+                        className="rounded-md border border-[#20201e]/10 bg-white/70 px-3 py-1.5 text-[11px] font-semibold text-[#4e4c47] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e36c43] hover:bg-[#e36c43] hover:text-white"
                       >
-                        <TechIcon size={15} aria-hidden="true" />
-                        <span>{item}</span>
+                        {item}
                       </span>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ================= EDUCATION ================= */}
+      {/* EDUCATION */}
+      <section id="education" className="scroll-mt-24 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <SectionHeading
+            number="03"
+            label="Education"
+            title="Academic Background"
+            description="My educational journey and relevant professional certifications."
+          />
 
-      <section id="education" className="section">
-        <div className="container grid gap-12 md:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <p className="kicker">The foundation</p>
+          <div className="grid gap-12 md:grid-cols-[160px_1fr] md:gap-10">
+            <div className="hidden md:block">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#aaa69c]">
+                EDUCATION HISTORY
+              </span>
+            </div>
 
-            <h2 className="section-title">Education & growth</h2>
+            <div className="space-y-5">
+              <article className="group rounded-2xl border border-[#20201e]/10 bg-white/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43]/50 hover:bg-white hover:shadow-md sm:p-8">
+                <div className="grid gap-4 sm:grid-cols-[170px_1fr]">
+                  <div>
+                    <span className="inline-block rounded-full bg-[#e36c43]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#e36c43]">
+                      2023 – Present
+                    </span>
+                  </div>
 
-            <p className="section-copy">
-              Building a strong foundation in computing while applying what I
-              learn through practical projects.
-            </p>
+                  <div>
+                    <h3 className="text-xl font-bold transition-colors duration-300 group-hover:text-[#e36c43]">
+                      B.Sc. in Computer Science & Engineering
+                    </h3>
+
+                    <p className="mt-1.5 text-sm font-medium text-[#696761]">
+                      Daffodil International University
+                    </p>
+
+                    <p className="mt-3 inline-block rounded-md bg-[#20201e] px-3 py-1 text-xs font-semibold text-white">
+                      Current CGPA: 3.22
+                    </p>
+
+                    <p className="mt-4 max-w-2xl text-sm leading-7 text-[#696761]">
+                      Currently pursuing my undergraduate degree. My academic
+                      studies include programming, object-oriented programming,
+                      data structures, algorithms, database systems, machine
+                      learning, and software engineering.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article className="group rounded-2xl border border-[#20201e]/10 bg-white/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43]/50 hover:bg-white hover:shadow-md sm:p-8">
+                <div className="grid gap-4 sm:grid-cols-[170px_1fr]">
+                  <div>
+                    <span className="inline-block rounded-full bg-[#20201e]/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#e36c43]">
+                      2021
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold transition-colors duration-300 group-hover:text-[#e36c43]">
+                      Higher Secondary Certificate (HSC)
+                    </h3>
+
+                    <p className="mt-1.5 text-sm font-medium text-[#696761]">
+                      Palash Thana Central College
+                    </p>
+
+                    <p className="mt-3 text-sm font-bold text-[#20201e]">
+                      GPA: 4.92 / 5.00
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article className="group rounded-2xl border border-[#20201e]/10 bg-white/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43]/50 hover:bg-white hover:shadow-md sm:p-8">
+                <div className="grid gap-4 sm:grid-cols-[170px_1fr]">
+                  <div>
+                    <span className="inline-block rounded-full bg-[#20201e]/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#e36c43]">
+                      2019
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold transition-colors duration-300 group-hover:text-[#e36c43]">
+                      Secondary School Certificate (SSC)
+                    </h3>
+
+                    <p className="mt-1.5 text-sm font-medium text-[#696761]">
+                      Charsindur Govt. High School
+                    </p>
+
+                    <p className="mt-3 text-sm font-bold text-[#20201e]">
+                      GPA: 4.39 / 5.00
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
 
-          <div className="glass space-y-8 rounded-2xl p-6 sm:p-8">
-            {/* Undergraduate */}
-            <div className="flex gap-4">
-              <span className="timeline-dot" />
-
-              <div>
-                <p className="text-sm text-[#b9e9fa]">
-                  Undergraduate · In progress
-                </p>
-
-                <h3 className="mt-2 text-xl font-semibold">
-                  B.Sc. in Computer Science & Engineering
-                </h3>
-
-                <p className="mt-2 text-slate-300">
-                  Daffodil International University
-                </p>
-
-                <p className="mt-1 text-sm text-slate-500">CGPA: 3.22</p>
-
-                <p className="mt-4 leading-7 text-slate-400">
-                  Coursework and hands-on practice have helped me develop a
-                  foundation in programming, object-oriented concepts, data
-                  structures, algorithms, and software development.
-                </p>
-              </div>
-            </div>
-
-            {/* HSC */}
-            <div className="flex gap-4 border-t border-white/10 pt-6">
-              <span className="timeline-dot" />
-
-              <div>
-                <p className="text-sm text-[#b9e9fa]">
-                  Higher Secondary Certificate (HSC) · 2021
-                </p>
-
-                <h3 className="mt-2 text-xl font-semibold">
-                  Palash Thana Central College, Bangladesh
-                </h3>
-
-                <p className="mt-1 text-sm text-slate-500">GPA: 4.92 / 5.00</p>
-              </div>
-            </div>
-
-            {/* SSC */}
-            <div className="flex gap-4 border-t border-white/10 pt-6">
-              <span className="timeline-dot" />
-
-              <div>
-                <p className="text-sm text-[#b9e9fa]">
-                  Secondary School Certificate (SSC) · 2019
-                </p>
-
-                <h3 className="mt-2 text-xl font-semibold">
-                  Charsindur Govt. High School, Bangladesh
-                </h3>
-
-                <p className="mt-1 text-sm text-slate-500">GPA: 4.39 / 5.00</p>
-              </div>
-            </div>
-
-            {/* Certifications */}
-            <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-sm font-semibold text-slate-200">
+          {/* CERTIFICATIONS */}
+          <div className="mt-16 grid gap-8 md:grid-cols-[160px_1fr] md:gap-10">
+            <div className="pt-2">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#e36c43]">
+                <Award size={15} />
                 Certifications
               </p>
+            </div>
 
-              <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-400">
-                <li>
-                  • AWS Academy Graduate · AWS Academy Cloud Foundations
-                </li>
-                <li>• AI-Pro Aptitude Hacks · Grameenphone Academy</li>
-              </ul>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="group rounded-2xl border border-[#20201e]/10 bg-white/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43]/50 hover:bg-white hover:shadow-md">
+                <CheckCircle2
+                  size={22}
+                  className="text-[#e36c43] transition-transform duration-300 group-hover:scale-110"
+                />
+
+                <h3 className="mt-4 text-base font-bold transition-colors group-hover:text-[#e36c43]">
+                  AWS Academy Cloud Foundations
+                </h3>
+
+                <p className="mt-1.5 text-sm text-[#696761]">AWS Academy</p>
+              </div>
+
+              <div className="group rounded-2xl border border-[#20201e]/10 bg-white/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43]/50 hover:bg-white hover:shadow-md">
+                <CheckCircle2
+                  size={22}
+                  className="text-[#e36c43] transition-transform duration-300 group-hover:scale-110"
+                />
+
+                <h3 className="mt-4 text-base font-bold transition-colors group-hover:text-[#e36c43]">
+                  AI-Pro Aptitude Hacks
+                </h3>
+
+                <p className="mt-1.5 text-sm text-[#696761]">
+                  Grameenphone Academy
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ================= PROJECTS ================= */}
-
+      {/* PROJECTS */}
       <section
         id="projects"
-        className="section border-y border-white/[.05] bg-white/[.018]"
+        className="scroll-mt-24 border-y border-[#20201e]/10 bg-[#20201e] py-24 text-[#f5f4ef] sm:py-32"
       >
-        <div className="container">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <p className="kicker">Selected work</p>
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <SectionHeading
+            number="04"
+            label="Selected Work"
+            title="Projects & Development Work"
+            description="A selection of web applications I have developed to apply my frontend and backend development skills."
+            dark
+          />
 
-              <h2 className="section-title mb-0">Projects I’ve built.</h2>
-            </div>
-
-            <a
-              href="https://github.com/mahim157"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-sky-300"
-            >
-              More on GitHub <ArrowUpRight size={15} />
-            </a>
-          </div>
-
-          <p className="section-copy mt-4">
-            Practical projects exploring real-world problems, user experiences,
-            and modern web technologies.
-          </p>
-
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <article
                 key={project.slug}
-                className="glass project-card group overflow-hidden rounded-2xl"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#292926] shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-[#e88a66] hover:bg-[#2f2f2b] hover:shadow-2xl"
               >
-                <ProjectArtwork
-                  image={project.image}
-                  accent={project.accent}
-                  number={project.number}
-                />
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#30302d]">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`${project.name} project preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div
+                      className={`relative flex h-full flex-col items-center justify-center p-6 text-center ${
+                        accentStyles[project.accent] || "bg-[#30302d]"
+                      }`}
+                    >
+                      {/* Subtle Grid Overlay */}
+                      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:16px_16px]" />
 
-                <div className="p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#b9e9fa]">
+                      <div
+                        className={`relative flex h-14 w-14 items-center justify-center rounded-2xl border shadow-lg transition-transform duration-500 group-hover:scale-110 ${
+                          accentIconColor[project.accent] ||
+                          "border-white/20 bg-white/10 text-[#e88a66]"
+                        }`}
+                      >
+                        {project.slug === "pizzahub" ? (
+                          <UtensilsCrossed size={26} strokeWidth={1.8} />
+                        ) : project.slug === "kindora" ? (
+                          <HeartHandshake size={26} strokeWidth={1.8} />
+                        ) : (
+                          <Code2 size={26} strokeWidth={1.8} />
+                        )}
+                      </div>
+
+                      <span className="relative mt-3.5 text-base font-bold tracking-tight text-white">
+                        {project.name}
+                      </span>
+                      <span className="relative mt-1 rounded-full border border-white/15 bg-black/30 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-white/75">
+                        Full-Stack Web App
+                      </span>
+                    </div>
+                  )}
+
+                  <span className="absolute left-4 top-4 rounded-md border border-white/10 bg-[#181816]/90 px-3 py-1 text-[10px] font-bold tracking-widest text-white backdrop-blur-md">
+                    {project.number || "PROJECT"}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff9670]">
                     {project.eyebrow}
                   </p>
 
-                  <h3 className="mt-3 text-xl font-semibold">{project.name}</h3>
+                  <h3 className="mt-2.5 text-xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[#ff9670]">
+                    {project.name}
+                  </h3>
 
-                  <p className="mt-3 min-h-[76px] text-sm leading-6 text-slate-400">
+                  <p className="mt-3 flex-1 text-sm leading-7 text-white/70">
                     {project.summary}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.stack.slice(0, 4).map((tech) => (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.stack.slice(0, 5).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-slate-300"
+                        className="rounded-md border border-white/15 bg-white/[0.07] px-2.5 py-1 text-[10px] font-semibold text-white/85"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                  <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
                     <Link
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-white"
                       href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-2 text-xs font-bold text-white transition-colors hover:text-[#ff9670]"
                     >
-                      View details
+                      View Project Details
                       <ArrowRight
-                        size={15}
-                        className="transition group-hover:translate-x-1"
+                        size={14}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
                       />
                     </Link>
 
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open ${project.name} live website`}
-                      className="rounded-full border border-white/10 p-2 text-slate-300 transition hover:border-sky-200/40 hover:text-sky-200"
-                    >
-                      <ArrowUpRight size={16} />
-                    </a>
+                    <div className="flex items-center gap-2">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          title="GitHub Repository"
+                          aria-label={`${project.name} GitHub`}
+                          className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/85 transition-all duration-300 hover:scale-110 hover:border-[#e36c43] hover:bg-[#e36c43] hover:text-white"
+                        >
+                          <Github size={14} />
+                        </a>
+                      )}
+
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        title="Live Preview"
+                        aria-label={`Visit ${project.name}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/85 transition-all duration-300 hover:scale-110 hover:border-[#e36c43] hover:bg-[#e36c43] hover:text-white"
+                      >
+                        <ArrowUpRight size={15} />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* ================= EXPERIENCE ================= */}
-
-      <section id="experience" className="section">
-        <div className="container">
-          <div className="glass flex flex-col gap-5 rounded-2xl p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
-            <div>
-              <p className="kicker">Professional development</p>
-
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight">
-                Learning through building.
-              </h2>
-
-              <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-                I’m developing my practical experience through personal projects,
-                hands-on experimentation, and continuous learning. My focus is on
-                improving software design, problem-solving, and modern development
-                workflows.
-              </p>
-            </div>
-
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#b9e9fa]/10 text-[#b9e9fa]">
-              <Code2 size={25} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= CONTACT ================= */}
-
-      <section id="contact" className="section pt-10">
-        <div className="container">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#101521] px-6 py-12 text-center sm:px-12 sm:py-16">
-            {/* Animated Background Glowing Orbs */}
-            <div className="pointer-events-none absolute left-1/2 top-0 h-56 w-80 -translate-x-1/2 animate-pulse rounded-full bg-sky-300/[.15] blur-[90px]" />
-
-            <div className="pointer-events-none absolute bottom-0 right-0 h-40 w-40 animate-pulse rounded-full bg-pink-300/[.12] blur-[70px] [animation-delay:1s]" />
-
-            <div className="relative">
-              <p className="kicker animate-pulse">Have a project in mind?</p>
-
-              <h2 className="section-title text-shimmer mx-auto mt-4 max-w-2xl font-bold">
-                Let’s build something useful together.
-              </h2>
-
-              <p className="section-copy mx-auto">
-                I’m happy to connect about web development, project ideas,
-                learning, and collaboration.
-              </p>
-
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a className="btn btn-primary" href="mailto:moynolmahim58@gmail.com">
-                  <Mail size={16} />
-                  Email me
-                </a>
-
-                <a className="btn btn-secondary" href="tel:+8801965206699">
-                  <Phone size={16} />
-                  Call Me
-                </a>
-
-                <a
-                  className="btn btn-secondary"
-                  href="https://www.linkedin.com/in/md-moynol-islam-mahim"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Linkedin size={16} />
-                  LinkedIn
-                  <ArrowUpRight size={14} />
-                </a>
-
-                <a
-                  className="btn btn-secondary"
-                  href="https://www.facebook.com/ma.him.3040"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Facebook size={16} />
-                  Facebook
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
-
-              <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm text-slate-400">
-                <span>📧 moynolmahim58@gmail.com</span>
-                <span>•</span>
-                <span>📞 +880 1965-206699</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= FOOTER ================= */}
-
-      <footer className="border-t border-white/[.07] py-7">
-        <div className="container flex flex-col items-center justify-between gap-4 text-sm text-slate-500 sm:flex-row">
-          <Link href="#home" className="font-semibold text-slate-300">
-            mahim<span className="text-[#b9e9fa]">.dev</span>
-          </Link>
-
-          <p>Designed and built with care by Mahim Islam.</p>
-
-          <div className="flex gap-4">
+          <div className="mt-14 flex justify-center">
             <a
-              className="footer-link"
               href="https://github.com/mahim157"
               target="_blank"
               rel="noreferrer"
+              className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43] hover:bg-[#e36c43] hover:shadow-lg"
             >
-              GitHub
+              <Github size={16} />
+              View GitHub Profile
+              <ArrowUpRight size={14} />
             </a>
+          </div>
+        </div>
+      </section>
 
-            <a
-              className="footer-link"
-              href="https://www.linkedin.com/in/md-moynol-islam-mahim"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn
-            </a>
+      {/* RESEARCH EXPERIENCE */}
+      <section
+        id="research"
+        className="scroll-mt-24 border-b border-[#20201e]/10 bg-[#ebe9e1] py-24 sm:py-32"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <SectionHeading
+            number="05"
+            label="Academic Research"
+            title="Research Experience"
+            description="Machine learning research focused on solving real-world inventory and demand forecasting challenges for SMEs."
+          />
 
-            <a
-              className="footer-link"
-              href="https://www.facebook.com/ma.him.3040"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Facebook
-            </a>
+          <div className="grid gap-12 md:grid-cols-[160px_1fr] md:gap-10">
+            <div className="hidden md:block">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#aaa69c]">
+                THESIS & RESEARCH
+              </span>
+            </div>
+
+            <div className="space-y-8">
+              <div className="rounded-3xl border border-[#e36c43]/30 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43] hover:shadow-xl sm:p-10">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#e36c43] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+                    <BrainCircuit size={14} />
+                    {researchData.badge}
+                  </span>
+
+                  <span className="rounded-full border border-[#20201e]/15 bg-[#f5f4ef] px-3.5 py-1 text-xs font-semibold text-[#696761]">
+                    Machine Learning · Time-Series Forecasting
+                  </span>
+                </div>
+
+                <h3 className="mt-6 text-3xl font-bold tracking-tight text-[#20201e] sm:text-4xl">
+                  <AnimatedLetters text={researchData.title} />
+                </h3>
+
+                <p className="mt-3 text-base font-semibold leading-relaxed text-[#e36c43] sm:text-lg">
+                  {researchData.subtitle}
+                </p>
+
+                <div className="mt-8 grid gap-6 border-t border-[#20201e]/10 pt-8 lg:grid-cols-2">
+                  <div className="rounded-2xl border border-[#20201e]/10 bg-[#f5f4ef] p-6 transition-all duration-300 hover:border-[#e36c43]/40 hover:bg-[#faf9f5]">
+                    <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#20201e]">
+                      <Sparkles size={16} className="text-[#e36c43]" />
+                      Research Overview
+                    </h4>
+                    <p className="mt-3 text-sm leading-7 text-[#5c5a54]">
+                      {researchData.overview}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#20201e]/10 bg-[#f5f4ef] p-6 transition-all duration-300 hover:border-[#e36c43]/40 hover:bg-[#faf9f5]">
+                    <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#20201e]">
+                      <AlertCircle size={16} className="text-[#e36c43]" />
+                      Research Problem
+                    </h4>
+                    <p className="mt-3 text-sm leading-7 text-[#5c5a54]">
+                      {researchData.problem}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 grid gap-6 lg:grid-cols-2">
+                  <div className="rounded-2xl border border-[#20201e]/10 bg-[#f5f4ef] p-6">
+                    <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#20201e]">
+                      <Target size={16} className="text-[#e36c43]" />
+                      Research Objectives
+                    </h4>
+                    <ul className="mt-4 space-y-3">
+                      {researchData.objectives.map((objective, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-sm leading-6 text-[#5c5a54]"
+                        >
+                          <CheckCircle2
+                            size={16}
+                            className="mt-1 shrink-0 text-[#e36c43]"
+                          />
+                          <span>{objective}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#20201e]/10 bg-[#f5f4ef] p-6">
+                    <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#20201e]">
+                      <CheckCircle2 size={16} className="text-[#e36c43]" />
+                      My Contribution
+                    </h4>
+                    <ul className="mt-4 space-y-3">
+                      {researchData.contributions.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-sm leading-6 text-[#5c5a54]"
+                        >
+                          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#e36c43]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-8 grid gap-6 border-t border-[#20201e]/10 pt-7 lg:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#77746e]">
+                      Research Focus Areas
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {researchData.focusAreas.map((focus) => (
+                        <span
+                          key={focus}
+                          className="rounded-full border border-[#e36c43]/30 bg-[#e36c43]/10 px-3.5 py-1.5 text-xs font-semibold text-[#e36c43] transition-transform duration-300 hover:-translate-y-0.5"
+                        >
+                          {focus}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#77746e]">
+                      <Wrench size={13} className="text-[#e36c43]" />
+                      Tools & Technologies
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {researchData.tools.map((tool) => (
+                        <span
+                          key={tool}
+                          className="rounded-md bg-[#20201e] px-3 py-1.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e36c43]"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DEVELOPMENT EXPERIENCE */}
+      <section id="experience" className="scroll-mt-24 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <SectionHeading
+            number="06"
+            label="Practical Experience"
+            title="Project-Based Experience"
+            description="My practical development experience comes from academic work and building full-stack applications."
+          />
+
+          <div className="grid gap-8 md:grid-cols-[160px_1fr] md:gap-10">
+            <div className="hidden md:block">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#aaa69c]">
+                DEVELOPMENT
+              </span>
+            </div>
+
+            <div className="grid gap-8 rounded-2xl border border-[#20201e]/10 bg-white/70 p-7 shadow-sm transition-all duration-300 hover:border-[#e36c43]/40 hover:bg-white sm:p-9 md:grid-cols-[1fr_260px]">
+              <div>
+                <h3 className="text-2xl font-bold tracking-tight text-[#20201e]">
+                  Full-Stack Web Development
+                </h3>
+
+                <p className="mt-5 max-w-2xl text-sm leading-8 text-[#5c5a54]">
+                  Through my projects, I have worked on different parts of web
+                  application development. This includes creating responsive
+                  frontend interfaces, developing backend APIs, connecting
+                  databases, implementing authentication, and integrating
+                  external services.
+                </p>
+
+                <p className="mt-4 max-w-2xl text-sm leading-8 text-[#5c5a54]">
+                  These projects have helped me understand how frontend and
+                  backend systems work together. I am looking for an internship
+                  or junior developer opportunity where I can contribute to real
+                  development work and continue learning.
+                </p>
+              </div>
+
+              <div className="border-t border-[#20201e]/15 pt-6 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#e36c43]">
+                  Current Focus
+                </p>
+
+                <ul className="mt-5 space-y-4 text-sm font-medium text-[#4e4c47]">
+                  <li className="flex items-center gap-2.5 transition-transform duration-300 hover:translate-x-1 hover:text-[#e36c43]">
+                    <Code2 size={16} className="text-[#e36c43]" />
+                    Frontend Development
+                  </li>
+                  <li className="flex items-center gap-2.5 transition-transform duration-300 hover:translate-x-1 hover:text-[#e36c43]">
+                    <Database size={16} className="text-[#e36c43]" />
+                    Backend & Database
+                  </li>
+                  <li className="flex items-center gap-2.5 transition-transform duration-300 hover:translate-x-1 hover:text-[#e36c43]">
+                    <Workflow size={16} className="text-[#e36c43]" />
+                    API Development
+                  </li>
+                  <li className="flex items-center gap-2.5 transition-transform duration-300 hover:translate-x-1 hover:text-[#e36c43]">
+                    <Globe size={16} className="text-[#e36c43]" />
+                    Web Application Development
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section
+        id="contact"
+        className="scroll-mt-24 border-t border-[#20201e]/10 bg-[#ebe9e1] py-24 sm:py-32"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div className="grid gap-12 md:grid-cols-[160px_1fr] md:gap-10">
+            <div className="flex items-start gap-3 pt-2">
+              <span className="text-xs font-bold tracking-widest text-[#e36c43]">
+                07
+              </span>
+
+              <span className="kicker-shimmer text-xs font-semibold uppercase tracking-[0.2em]">
+                Contact
+              </span>
+            </div>
+
+            <div>
+              <h2 className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
+                <AnimatedLetters text="Let's discuss" />
+                <span className="block text-[#e36c43]">
+                  <AnimatedLetters text="opportunities." />
+                </span>
+              </h2>
+
+              <p className="mt-7 max-w-xl text-sm leading-8 text-[#5c5a54] sm:text-base">
+                I am interested in internship opportunities, junior developer
+                roles, research collaborations, and web development projects.
+                Feel free to contact me through email or LinkedIn.
+              </p>
+
+              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+                <a
+                  href="mailto:moynolmahim58@gmail.com"
+                  className="group flex items-center justify-between rounded-2xl border border-[#20201e]/15 bg-[#f5f4ef] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43] hover:bg-white hover:shadow-md"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e36c43]/10 text-[#e36c43] transition-colors group-hover:bg-[#e36c43] group-hover:text-white">
+                      <Mail size={20} />
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-[#8e8a82]">
+                        Email
+                      </p>
+                      <p className="mt-1 text-sm font-bold">
+                        moynolmahim58@gmail.com
+                      </p>
+                    </div>
+                  </div>
+
+                  <ArrowUpRight
+                    size={18}
+                    className="text-[#77746e] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#e36c43]"
+                  />
+                </a>
+
+                <a
+                  href="tel:+8801965206699"
+                  className="group flex items-center justify-between rounded-2xl border border-[#20201e]/15 bg-[#f5f4ef] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43] hover:bg-white hover:shadow-md"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e36c43]/10 text-[#e36c43] transition-colors group-hover:bg-[#e36c43] group-hover:text-white">
+                      <Phone size={20} />
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-[#8e8a82]">
+                        Phone
+                      </p>
+                      <p className="mt-1 text-sm font-bold">
+                        +880 1965-206699
+                      </p>
+                    </div>
+                  </div>
+
+                  <ArrowUpRight
+                    size={18}
+                    className="text-[#77746e] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#e36c43]"
+                  />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/md-moynol-islam-mahim"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between rounded-2xl border border-[#20201e]/15 bg-[#f5f4ef] p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#e36c43] hover:bg-white hover:shadow-md"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e36c43]/10 text-[#e36c43] transition-colors group-hover:bg-[#e36c43] group-hover:text-white">
+                      <Linkedin size={20} />
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-[#8e8a82]">
+                        LinkedIn
+                      </p>
+                      <p className="mt-1 text-sm font-bold">
+                        md-moynol-islam-mahim
+                      </p>
+                    </div>
+                  </div>
+
+                  <ArrowUpRight
+                    size={18}
+                    className="text-[#77746e] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#e36c43]"
+                  />
+                </a>
+
+                <div className="flex items-center gap-4 rounded-2xl border border-[#20201e]/15 bg-[#f5f4ef] p-5 shadow-sm">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e36c43]/10 text-[#e36c43]">
+                    <MapPin size={20} />
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-[#8e8a82]">
+                      Location
+                    </p>
+                    <p className="mt-1 text-sm font-bold">
+                      Savar, Dhaka, Bangladesh
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-[#20201e]/10 bg-[#f5f4ef] py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-xs font-medium text-[#696761] sm:flex-row sm:px-8 lg:px-12">
+          <p>
+            © {new Date().getFullYear()} Moynol Islam Mahim. All rights
+            reserved.
+          </p>
+
+          <div className="flex items-center gap-6">
+            {socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-all duration-300 hover:-translate-y-0.5 hover:text-[#e36c43]"
+              >
+                {social.name}
+              </a>
+            ))}
           </div>
         </div>
       </footer>
